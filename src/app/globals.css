@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* CSS Variables Design System */
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Color Palette - Premium Corporate Light (Cobalt.io & Enciphers styled) */
+  --bg-deep: #f8fafc;
+  --bg-dark: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  --border-cyber: rgba(37, 99, 235, 0.12);
+  --border-cyber-active: rgba(37, 99, 235, 0.4);
+  
+  --primary: #2563eb; /* Vibrant Cobalt blue */
+  --primary-glow: rgba(37, 99, 235, 0.15);
+  --secondary: #0891b2; /* Cyan/Teal accent */
+  --secondary-glow: rgba(8, 145, 178, 0.15);
+  
+  --text-primary: #0f172a; /* Slate 900 */
+  --text-secondary: #475569; /* Slate 600 */
+  --text-muted: #64748b; /* Slate 500 */
+  
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --max-width: 1200px;
+
+  --bg-input: #ffffff;
+  --grid-color: rgba(37, 99, 235, 0.04);
+  --header-bg: rgba(248, 250, 252, 0.8);
+}
+
+/* Dark mode overrides */
+html[data-theme="dark"] {
+  /* Vibrant Midnight Indigo & Slate Tech Theme */
+  --bg-deep: #0b0f19;
+  --bg-dark: #111827;
+  --bg-card: rgba(17, 24, 39, 0.75);
+  --bg-card-hover: rgba(31, 41, 55, 0.9);
+  --border-cyber: rgba(59, 130, 246, 0.25);
+  --border-cyber-active: rgba(6, 182, 212, 0.6);
+  
+  --primary: #3b82f6; /* Vibrant Electric Blue matching logo gradient */
+  --primary-glow: rgba(59, 130, 246, 0.45);
+  --secondary: #06b6d4; /* Vibrant Cyan highlights */
+  --secondary-glow: rgba(6, 182, 212, 0.45);
+  
+  --text-primary: #f1f3f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --bg-input: rgba(12, 16, 32, 0.8);
+  --grid-color: rgba(30, 96, 235, 0.04);
+  --header-bg: rgba(7, 9, 19, 0.8);
+}
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+/* Utilities & Animations */
+.glow-text-cyan {
+  text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 10px var(--secondary-glow);
+}
+
+.gradient-text-cyan-purple {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Cyber Glassmorphism Card styling */
+.cyber-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-cyber);
+  border-radius: 12px;
+  padding: 2rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.cyber-card:hover {
+  border-color: var(--border-cyber-active);
+  box-shadow: 0 8px 30px rgba(0, 255, 204, 0.05), inset 0 0 15px rgba(0, 255, 204, 0.02);
+  transform: translateY(-4px);
+}
+
+.cyber-card:hover::before {
+  transform: translateX(100%);
+}
+
+/* Glowing Neon Buttons */
+.cyber-btn {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  padding: 0.8rem 1.8rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.cyber-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  background: var(--primary);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+
+.cyber-btn:hover {
+  color: var(--bg-deep);
+  box-shadow: 0 0 15px var(--primary-glow);
+  transform: translateY(-2px);
+}
+
+.cyber-btn:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.cyber-btn-secondary {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.cyber-btn-secondary::after {
+  background: var(--secondary);
+}
+
+.cyber-btn-secondary:hover {
+  box-shadow: 0 0 15px var(--secondary-glow);
+}
+
+/* Cyber Input controls */
+.cyber-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-cyber);
+  color: var(--text-primary);
+  padding: 0.9rem 1.2rem;
+  border-radius: 6px;
+  outline: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.cyber-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(30, 96, 235, 0.25);
+}
+
+/* Animations for Cyber Elements */
+@keyframes cyberGridMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 40px;
+  }
+}
+
+@keyframes scanLineAnim {
+  0% {
+    top: 0%;
+  }
+  50% {
+    top: 100%;
+  }
+  100% {
+    top: 0%;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+  }
+  20% {
+    clip-path: inset(92% 0 1% 0);
+  }
+  40% {
+    clip-path: inset(25% 0 58% 0);
+  }
+  60% {
+    clip-path: inset(75% 0 5% 0);
+  }
+  80% {
+    clip-path: inset(5% 0 85% 0);
+  }
+  100% {
+    clip-path: inset(40% 0 61% 0);
+  }
+}
+
+.cyber-grid-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -2;
+  pointer-events: none;
+  animation: cyberGridMove 20s linear infinite;
+}
+
+.cyber-radial-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, transparent 20%, var(--bg-deep) 80%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Scan line animation overlay */
+.scanner-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanner-effect::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  left: 0;
+  z-index: 10;
+  pointer-events: none;
+  animation: scanLineAnim 6s linear infinite;
+  box-shadow: 0 0 8px var(--primary);
+}
+
+/* Pulse keyframe */
+@keyframes cyberPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+.cyber-pulse-node {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+  display: inline-block;
+  animation: cyberPulse 2s infinite ease-in-out;
+}
+
+.cyber-pulse-node-danger {
+  background: var(--danger);
+  box-shadow: 0 0 10px var(--danger);
+}
+
+.cyber-pulse-node-warning {
+  background: var(--warning);
+  box-shadow: 0 0 10px var(--warning);
+}
